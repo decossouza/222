@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slots333</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #0f172a;
+      }
+      /* Custom scrollbar for webkit browsers */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e293b; /* bg-slate-800 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #475569; /* bg-slate-600 */
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #64748b; /* bg-slate-500 */
+      }
+      /* Animation for modals */
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .animate-scale-in {
+        animation: scaleIn 0.2s ease-out forwards;
+      }
+      
+      /* Box Glow Animations */
+      @keyframes glow-green-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(52, 211, 153, 0.4), 0 0 10px rgba(52, 211, 153, 0.3), 0 0 15px rgba(52, 211, 153, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(52, 211, 153, 0.6), 0 0 25px rgba(52, 211, 153, 0.5), 0 0 35px rgba(52, 211, 153, 0.4);
+        }
+      }
+      .animate-glow-green-box {
+        animation: glow-green-box 3s ease-in-out infinite;
+      }
+
+      @keyframes glow-yellow-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(250, 204, 21, 0.4), 0 0 10px rgba(250, 204, 21, 0.3), 0 0 15px rgba(250, 204, 21, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(250, 204, 21, 0.6), 0 0 25px rgba(250, 204, 21, 0.5), 0 0 35px rgba(250, 204, 21, 0.4);
+        }
+      }
+      .animate-glow-yellow-box { animation: glow-yellow-box 3.2s ease-in-out infinite; }
+      
+      @keyframes glow-blue-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(96, 165, 250, 0.4), 0 0 10px rgba(96, 165, 250, 0.3), 0 0 15px rgba(96, 165, 250, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(96, 165, 250, 0.6), 0 0 25px rgba(96, 165, 250, 0.5), 0 0 35px rgba(96, 165, 250, 0.4);
+        }
+      }
+      .animate-glow-blue-box { animation: glow-blue-box 3.4s ease-in-out infinite; }
+
+      @keyframes glow-purple-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(167, 139, 250, 0.4), 0 0 10px rgba(167, 139, 250, 0.3), 0 0 15px rgba(167, 139, 250, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(167, 139, 250, 0.6), 0 0 25px rgba(167, 139, 250, 0.5), 0 0 35px rgba(167, 139, 250, 0.4);
+        }
+      }
+      .animate-glow-purple-box { animation: glow-purple-box 3.6s ease-in-out infinite; }
+
+      @keyframes glow-red-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(248, 113, 113, 0.4), 0 0 10px rgba(248, 113, 113, 0.3), 0 0 15px rgba(248, 113, 113, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(248, 113, 113, 0.6), 0 0 25px rgba(248, 113, 113, 0.5), 0 0 35px rgba(248, 113, 113, 0.4);
+        }
+      }
+      .animate-glow-red-box { animation: glow-red-box 3.8s ease-in-out infinite; }
+      
+      @keyframes glow-pink-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(236, 72, 153, 0.4), 0 0 10px rgba(236, 72, 153, 0.3), 0 0 15px rgba(236, 72, 153, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(236, 72, 153, 0.6), 0 0 25px rgba(236, 72, 153, 0.5), 0 0 35px rgba(236, 72, 153, 0.4);
+        }
+      }
+      .animate-glow-pink-box { animation: glow-pink-box 4.0s ease-in-out infinite; }
+
+      @keyframes glow-orange-box {
+        0%, 100% {
+          box-shadow: 0 0 5px rgba(251, 146, 60, 0.4), 0 0 10px rgba(251, 146, 60, 0.3), 0 0 15px rgba(251, 146, 60, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 15px rgba(251, 146, 60, 0.6), 0 0 25px rgba(251, 146, 60, 0.5), 0 0 35px rgba(251, 146, 60, 0.4);
+        }
+      }
+      .animate-glow-orange-box { animation: glow-orange-box 4.2s ease-in-out infinite; }
+
+      /* Animation for carousel scrolling */
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      .animate-scroll {
+        animation: scroll 15s linear infinite;
+      }
+
+      /* Animation for seductive glowing effect */
+      @keyframes seductive-glow {
+        0%, 100% {
+          box-shadow: 0 0 8px rgba(168, 85, 247, 0.5), 0 0 16px rgba(168, 85, 247, 0.4), 0 0 24px rgba(168, 85, 247, 0.3);
+          transform: scale(1);
+        }
+        50% {
+          box-shadow: 0 0 20px rgba(168, 85, 247, 0.7), 0 0 35px rgba(168, 85, 247, 0.6), 0 0 50px rgba(168, 85, 247, 0.5);
+          transform: scale(1.02);
+        }
+      }
+      .animate-seductive-glow {
+        animation: seductive-glow 4s ease-in-out infinite;
+      }
+
+      /* Animation for vertical scrolling */
+      @keyframes scroll-vertical {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-100%);
+        }
+      }
+      .animate-scroll-vertical {
+        animation: scroll-vertical 20s linear infinite;
+      }
+
+      /* Animation for marquee scrolling */
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .animate-marquee {
+        animation: marquee 20s linear infinite;
+      }
+
+      /* Icon Glow Animations */
+      @keyframes glow-green {
+        0%, 100% { filter: drop-shadow(0 0 2px #34d399) drop-shadow(0 0 4px #34d39970); }
+        50% { filter: drop-shadow(0 0 4px #6ee7b7) drop-shadow(0 0 8px #6ee7b770); }
+      }
+      .animate-glow-green { animation: glow-green 2s ease-in-out infinite; }
+
+      @keyframes glow-blue {
+        0%, 100% { filter: drop-shadow(0 0 2px #60a5fa) drop-shadow(0 0 4px #60a5fa70); }
+        50% { filter: drop-shadow(0 0 4px #93c5fd) drop-shadow(0 0 8px #93c5fd70); }
+      }
+      .animate-glow-blue { animation: glow-blue 2.2s ease-in-out infinite; }
+
+      @keyframes glow-purple {
+        0%, 100% { filter: drop-shadow(0 0 2px #a78bfa) drop-shadow(0 0 4px #a78bfa70); }
+        50% { filter: drop-shadow(0 0 4px #c4b5fd) drop-shadow(0 0 8px #c4b5fd70); }
+      }
+      .animate-glow-purple { animation: glow-purple 2.4s ease-in-out infinite; }
+
+      @keyframes glow-yellow {
+        0%, 100% { filter: drop-shadow(0 0 2px #facc15) drop-shadow(0 0 4px #facc1570); }
+        50% { filter: drop-shadow(0 0 4px #fde047) drop-shadow(0 0 8px #fde04770); }
+      }
+      .animate-glow-yellow { animation: glow-yellow 2.6s ease-in-out infinite; }
+      
+      @keyframes glow-red {
+        0%, 100% { filter: drop-shadow(0 0 2px #f87171) drop-shadow(0 0 4px #f8717170); }
+        50% { filter: drop-shadow(0 0 4px #fca5a5) drop-shadow(0 0 8px #fca5a570); }
+      }
+      .animate-glow-red { animation: glow-red 2.8s ease-in-out infinite; }
+
+      /* Spinning Icon Animation */
+      @keyframes spin-y {
+        from {
+          transform: rotateY(0deg);
+        }
+        to {
+          transform: rotateY(360deg);
+        }
+      }
+      .animate-spin-y {
+        animation: spin-y 4s linear infinite;
+      }
+
+      /* Shimmering Text Animation */
+      @keyframes text-shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .shimmer-text {
+        background: linear-gradient(90deg, #4ade80, #facc15, #f87171, #a78bfa, #4ade80);
+        background-size: 200% auto;
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        animation: text-shimmer 4s linear infinite;
+      }
+      
+      /* Balance Update Glow */
+      @keyframes balance-glow {
+        0%, 100% { text-shadow: 0 0 8px rgba(52, 211, 153, 0); }
+        50% { text-shadow: 0 0 12px rgba(52, 211, 153, 0.8), 0 0 20px rgba(52, 211, 153, 0.6); }
+      }
+      .animate-balance-glow {
+        animation: balance-glow 1.5s ease-in-out;
+      }
+      
+      /* Coin Rain Animation */
+      @keyframes coin-fall {
+        0% { transform: translateY(-100%) rotateZ(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0; }
+      }
+      .coin {
+        position: absolute;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        background-color: #facc15;
+        border-radius: 50%;
+        border: 2px solid #ca8a04;
+        animation: coin-fall 2s linear infinite;
+        opacity: 0;
+      }
+
+      /* Animated Success Checkmark */
+      .animated-success-icon .circle {
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        animation: success-checkmark-circle 0.6s ease-in-out forwards;
+      }
+      .animated-success-icon .check {
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: success-checkmark-check 0.3s 0.35s ease-in-out forwards;
+      }
+      @keyframes success-checkmark-circle {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes success-checkmark-check {
+        to { stroke-dashoffset: 0; }
+      }
+
+      /* Interactive Icon Animations */
+      .interactive-button {
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      }
+      .interactive-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+      }
+       .interactive-button:active:not(:disabled) {
+        transform: translateY(0px);
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      }
+      .interactive-icon-subtle {
+        transition: transform 0.2s ease-in-out;
+      }
+      .interactive-icon-subtle:hover {
+        transform: scale(1.1) rotate(-5deg);
+      }
+
+      /* Notification Animation */
+      @keyframes notification-slide-in-kf {
+        from {
+          transform: translateY(-120%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .animate-notification-slide-in {
+        animation: notification-slide-in-kf 0.3s ease-out forwards;
+      }
+      
+      @keyframes notification-slide-out-kf {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-120%);
+          opacity: 0;
+        }
+      }
+      .animate-notification-slide-out {
+        animation: notification-slide-out-kf 0.3s ease-in forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
